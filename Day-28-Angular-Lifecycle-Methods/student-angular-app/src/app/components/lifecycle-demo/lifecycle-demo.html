@@ -1,0 +1,305 @@
+
+<div class="lifecycle-page">
+
+  <!-- Page Heading -->
+  <div class="page-heading">
+    <div>
+      <span class="eyebrow">ANGULAR FUNDAMENTALS</span>
+      <h1>Component Lifecycle</h1>
+      <p>Understand how Angular components are created, checked and destroyed.</p>
+    </div>
+    <span class="status-badge">Lifecycle Monitor</span>
+  </div>
+
+  <!-- Introduction -->
+  <div class="intro-card">
+    <div class="intro-icon">L</div>
+    <div>
+      <h2>Angular Lifecycle Hooks</h2>
+      <p>
+        Angular lifecycle hooks allow us to execute code at specific
+        stages of a component's lifetime.
+      </p>
+    </div>
+  </div>
+
+  <!-- Lifecycle Hooks Overview -->
+  <div class="hooks-grid">
+
+    <div class="hook-card">
+      <span class="hook-number">01</span>
+      <h3>ngOnChanges()</h3>
+      <p>Detects changes in input properties.</p>
+      <span class="hook-type">Input Changes</span>
+    </div>
+
+    <div class="hook-card">
+      <span class="hook-number">02</span>
+      <h3>ngOnInit()</h3>
+      <p>Runs once after component initialization.</p>
+      <span class="hook-type">Initialization</span>
+    </div>
+
+    <div class="hook-card">
+      <span class="hook-number">03</span>
+      <h3>ngDoCheck()</h3>
+      <p>Runs during Angular's change detection checks.</p>
+      <span class="hook-type">Change Detection</span>
+    </div>
+
+    <div class="hook-card">
+      <span class="hook-number">04</span>
+      <h3>ngAfterContentInit()</h3>
+      <p>Runs after projected content is initialized.</p>
+      <span class="hook-type">Content Initialization</span>
+    </div>
+
+    <div class="hook-card">
+      <span class="hook-number">05</span>
+      <h3>ngAfterContentChecked()</h3>
+      <p>Runs after projected content is checked.</p>
+      <span class="hook-type">Content Checking</span>
+    </div>
+
+    <div class="hook-card">
+      <span class="hook-number">06</span>
+      <h3>ngAfterViewInit()</h3>
+      <p>Runs after the component view is initialized.</p>
+      <span class="hook-type">View Initialization</span>
+    </div>
+
+    <div class="hook-card">
+      <span class="hook-number">07</span>
+      <h3>ngAfterViewChecked()</h3>
+      <p>Runs after the component view is checked.</p>
+      <span class="hook-type">View Checking</span>
+    </div>
+
+    <div class="hook-card">
+      <span class="hook-number">08</span>
+      <h3>ngOnDestroy()</h3>
+      <p>Runs just before the component is destroyed.</p>
+      <span class="hook-type">Cleanup</span>
+    </div>
+
+  </div>
+
+  <!-- Exercise 2: ngOnInit -->
+  <section class="student-directory">
+
+    <div class="directory-heading">
+      <div>
+        <span class="eyebrow">EXERCISE 2 · NGONINIT</span>
+        <h2>Student Management Directory</h2>
+        <p>Student records automatically loaded when the component initializes.</p>
+      </div>
+
+      <span class="status-badge">
+        {{ studentsLoaded ? 'Records Loaded' : 'Loading...' }}
+      </span>
+    </div>
+
+    <!-- Student Statistics -->
+    <div class="student-stats">
+
+      <div class="student-stat">
+        <span>Total Students</span>
+        <strong>{{ students.length }}</strong>
+        <small>Registered students</small>
+      </div>
+
+      <div class="student-stat">
+        <span>Average Marks</span>
+        <strong>{{ averageMarks }}%</strong>
+        <small>Overall academic performance</small>
+      </div>
+
+      <div class="student-stat">
+        <span>Loading Method</span>
+        <strong>ngOnInit()</strong>
+        <small>Angular lifecycle hook</small>
+      </div>
+
+    </div>
+
+    <!-- Student Cards -->
+    <div class="student-directory-grid">
+
+      @for (student of students; track student.id) {
+
+        <article class="directory-student-card">
+
+          <div class="student-card-heading">
+            <div class="student-avatar">
+              {{ student.name.charAt(0) }}
+            </div>
+
+            <div class="student-heading-details">
+              <h3>{{ student.name }}</h3>
+              <p>Student Profile</p>
+            </div>
+
+            <span class="student-status">Active</span>
+          </div>
+
+          <div class="student-information-grid">
+
+            <div class="student-info-item">
+              <span>Student ID</span>
+              <strong>{{ student.id }}</strong>
+            </div>
+
+            <div class="student-info-item">
+              <span>Department</span>
+              <strong>{{ student.department }}</strong>
+            </div>
+
+            <div class="student-info-item">
+              <span>Course</span>
+              <strong>{{ student.course }}</strong>
+            </div>
+
+            <div class="student-info-item">
+              <span>Marks</span>
+              <strong>{{ student.marks }} / 100</strong>
+            </div>
+
+          </div>
+
+          <div class="student-performance">
+            <div class="performance-label">
+              <span>Academic Performance</span>
+              <strong>{{ student.marks }}%</strong>
+            </div>
+
+            <div class="performance-track">
+              <div
+                class="performance-fill"
+                [style.width.%]="student.marks">
+              </div>
+            </div>
+          </div>
+
+          <!-- Exercise 3: Select Student -->
+          <button
+            class="select-student-button"
+            (click)="selectStudent(student)">
+            Track This Student
+          </button>
+
+        </article>
+
+      } @empty {
+
+        <div class="empty-message">
+          No student records available.
+        </div>
+
+      }
+
+    </div>
+
+    <div class="loading-success">
+      <span class="success-dot"></span>
+      Student records successfully loaded through ngOnInit().
+    </div>
+
+  </section>
+
+  <!-- Exercise 3 and 4: Student Change Tracker -->
+  <section class="change-tracker-section">
+
+    <div class="directory-heading">
+      <div>
+        <span class="eyebrow">EXERCISE 3 & 4 · LIFECYCLE</span>
+        <h2>Student Input Change Tracker</h2>
+        <p>Monitor input changes and component destruction.</p>
+      </div>
+
+      <span class="status-badge">
+        {{ showChangeTracker ? 'Component Active' : 'Component Destroyed' }}
+      </span>
+    </div>
+
+    <!-- Component Controls -->
+    <div class="tracker-control">
+
+      <div>
+        <h3>Component Lifecycle Control</h3>
+        <p>
+          Destroy or recreate the Student Change Tracker component
+          to observe ngOnDestroy().
+        </p>
+      </div>
+
+      <button
+        class="track-button"
+        (click)="toggleChangeTracker()">
+        {{ showChangeTracker ? 'Destroy Component' : 'Recreate Component' }}
+      </button>
+
+    </div>
+
+    <!-- Conditional Rendering -->
+    @if (showChangeTracker) {
+
+      <app-student-change-tracker
+        [student]="selectedStudent">
+      </app-student-change-tracker>
+
+    } @else {
+
+      <div class="destroyed-message">
+        <strong>Component Destroyed</strong>
+        <p>
+          Angular called ngOnDestroy() before removing the component.
+          Click Recreate Component to initialize it again.
+        </p>
+      </div>
+
+    }
+
+  </section>
+
+  <!-- Lifecycle Execution Monitor -->
+  <div class="monitor-card">
+
+    <div class="monitor-heading">
+      <div>
+        <h2>Lifecycle Execution Monitor</h2>
+        <p>Recent lifecycle events from the browser session.</p>
+      </div>
+
+      <button (click)="clearLogs()">Clear Logs</button>
+    </div>
+
+    <div class="log-list">
+
+      @for (event of lifecycleEvents; track $index) {
+
+        <div class="log-item">
+          <span class="log-dot"></span>
+          <span>{{ event }}</span>
+        </div>
+
+      } @empty {
+
+        <p class="empty-message">No lifecycle events recorded.</p>
+
+      }
+
+    </div>
+
+  </div>
+
+  <!-- Learning Objective -->
+  <div class="learning-note">
+    <strong>Day 28 Learning Objectives</strong>
+    <p>
+      Understand how ngOnInit() initializes student records,
+      ngOnChanges() detects input property changes, and
+      ngOnDestroy() performs cleanup before a component is removed.
+    </p>
+  </div>
+
+</div>

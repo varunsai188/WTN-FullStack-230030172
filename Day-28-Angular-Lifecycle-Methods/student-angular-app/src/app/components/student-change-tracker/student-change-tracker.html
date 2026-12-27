@@ -1,0 +1,90 @@
+<p>student-change-tracker works!</p>
+
+<section class="change-tracker">
+
+  <div class="tracker-heading">
+    <div>
+      <span class="tracker-eyebrow">EXERCISE 3 · NGONCHANGES</span>
+      <h2>Student Input Change Tracker</h2>
+      <p>Monitor changes received from the parent component.</p>
+    </div>
+
+    <span class="tracker-status">Live Monitoring</span>
+  </div>
+
+  @if (student) {
+
+    <div class="tracked-student">
+
+      <div class="tracked-avatar">
+        {{ student.name.charAt(0) }}
+      </div>
+
+      <div class="tracked-details">
+        <span>Currently Selected Student</span>
+        <h3>{{ student.name }}</h3>
+        <p>{{ student.id }} · {{ student.department }}</p>
+      </div>
+
+      <span class="received-badge">Input Received</span>
+
+    </div>
+
+    <div class="tracked-information">
+
+      <div>
+        <span>Course</span>
+        <strong>{{ student.course }}</strong>
+      </div>
+
+      <div>
+        <span>Department</span>
+        <strong>{{ student.department }}</strong>
+      </div>
+
+      <div>
+        <span>Student ID</span>
+        <strong>{{ student.id }}</strong>
+      </div>
+
+      <div>
+        <span>Marks</span>
+        <strong>{{ student.marks }} / 100</strong>
+      </div>
+
+    </div>
+
+  }
+
+  <div class="change-history">
+
+    <div class="history-heading">
+      <div>
+        <h3>Input Change History</h3>
+        <p>Changes detected by ngOnChanges()</p>
+      </div>
+
+      <span class="history-count">{{ changeHistory.length }} Events</span>
+    </div>
+
+    @for (message of changeHistory; track $index) {
+
+      <div class="history-item">
+        <span class="history-dot"></span>
+        <span>{{ message }}</span>
+      </div>
+
+    } @empty {
+
+      <p class="history-empty">Waiting for student input...</p>
+
+    }
+
+  </div>
+
+  <div class="tracker-success">
+    <span class="success-indicator"></span>
+    Angular successfully monitors changes in the @Input() property.
+  </div>
+
+</section>

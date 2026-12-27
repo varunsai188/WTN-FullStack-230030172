@@ -1,0 +1,38 @@
+<section class="attribute-container">
+
+  <h2>Angular Attribute Directives</h2>
+
+  <!-- ngClass Example -->
+  <div class="section-card">
+    <h3>1. ngClass Directive</h3>
+
+    <p [ngClass]="isActive ? 'active-message' : 'inactive-message'">
+      {{ isActive ? 'Student Profile is Active' : 'Student Profile is Inactive' }}
+    </p>
+
+    <button (click)="toggleStatus()">
+      Toggle Student Status
+    </button>
+  </div>
+
+  <!-- ngStyle Example -->
+  <div class="section-card">
+    <h3>2. ngStyle Directive</h3>
+
+    <p
+      [ngStyle]="{
+        'color': textColor,
+        'background-color': backgroundColor,
+        'font-size': fontSize
+      }"
+      class="styled-message"
+    >
+      Welcome to Angular Attribute Directives!
+    </p>
+
+    <button (click)="changeStyle()">
+      Change Text Style
+    </button>
+  </div>
+
+</section>
