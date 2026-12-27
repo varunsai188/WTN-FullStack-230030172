@@ -1,0 +1,58 @@
+.attribute-container {
+  max-width: 850px;
+  margin: 35px auto;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+.attribute-container h2 {
+  text-align: center;
+  color: #1e3a8a;
+  margin-bottom: 25px;
+}
+
+.section-card {
+  background: white;
+  padding: 25px;
+  margin-bottom: 22px;
+  border-radius: 10px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+  text-align: center;
+}
+
+.section-card h3 {
+  color: #1e3a8a;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 12px;
+}
+
+.active-message {
+  color: #16803c;
+  font-weight: bold;
+}
+
+.inactive-message {
+  color: #dc2626;
+  font-weight: bold;
+}
+
+.styled-message {
+  padding: 18px;
+  border-radius: 6px;
+  margin: 20px 0;
+  transition: all 0.3s ease;
+}
+
+button {
+  background: #1e3a8a;
+  color: white;
+  border: none;
+  padding: 11px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  margin: 10px;
+}
+
+button:hover {
+  background: #294fb0;
+}

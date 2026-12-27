@@ -1,0 +1,150 @@
+
+<div class="app-layout">
+
+  <aside class="sidebar">
+
+    <div class="brand">
+      <div class="brand-icon">S</div>
+      <div>
+        <h2>StudentHub</h2>
+        <span>Management Portal</span>
+      </div>
+    </div>
+
+    <p class="menu-label">MAIN MENU</p>
+
+    <nav class="navigation">
+
+      <button
+        [class.active]="activeTab === 'dashboard'"
+        (click)="setTab('dashboard')">
+        <span>⌂</span> Dashboard
+      </button>
+
+      <button
+        [class.active]="activeTab === 'students'"
+        (click)="setTab('students')">
+        <span>♙</span> Students
+      </button>
+
+      <p class="menu-label">ANGULAR LEARNING</p>
+
+      <button
+        [class.active]="activeTab === 'structural'"
+        (click)="setTab('structural')">
+        <span>◈</span> Structural Directives
+      </button>
+
+      <button
+        [class.active]="activeTab === 'attribute'"
+        (click)="setTab('attribute')">
+        <span>✧</span> Attribute Directives
+      </button>
+
+      <button
+        [class.active]="activeTab === 'pipes'"
+        (click)="setTab('pipes')">
+        <span>⌘</span> Angular Pipes
+      </button>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="profile-avatar">VS</div>
+      <div>
+        <strong>Varun Sai</strong>
+        <span>Student Account</span>
+      </div>
+    </div>
+
+  </aside>
+
+  <div class="main-area">
+
+    <header class="topbar">
+      <div>
+        <h2>Student Management System</h2>
+        <p>Welcome back! Manage your student information.</p>
+      </div>
+
+      <div class="topbar-status">
+        <span class="status-dot"></span>
+        System Online
+      </div>
+    </header>
+
+    <main class="content">
+
+      @if (activeTab === 'dashboard') {
+
+        <section class="page-heading">
+          <h1>Dashboard Overview</h1>
+          <p>Here's an overview of your student management system.</p>
+        </section>
+
+        <div class="stats-grid">
+
+          <div class="stat-card">
+            <span>Total Students</span>
+            <h2>05</h2>
+            <small>Registered students</small>
+          </div>
+
+          <div class="stat-card">
+            <span>Departments</span>
+            <h2>03</h2>
+            <small>Active departments</small>
+          </div>
+
+          <div class="stat-card">
+            <span>Average Marks</span>
+            <h2>87.8</h2>
+            <small>Student performance</small>
+          </div>
+
+          <div class="stat-card">
+            <span>System Status</span>
+            <h2 class="online">Active</h2>
+            <small>All services running</small>
+          </div>
+
+        </div>
+
+        <div class="welcome-card">
+          <h2>Welcome to StudentHub!</h2>
+          <p>
+            Manage student records, explore Angular directives,
+            and understand built-in pipes from one place.
+          </p>
+          <button (click)="setTab('students')">
+            View Students
+          </button>
+        </div>
+
+      }
+
+      @if (activeTab === 'students') {
+        <app-student></app-student>
+      }
+
+      @if (activeTab === 'structural') {
+        <app-directive-demo></app-directive-demo>
+      }
+
+      @if (activeTab === 'attribute') {
+        <app-attribute-directive></app-attribute-directive>
+      }
+
+      @if (activeTab === 'pipes') {
+        <app-pipe-demo></app-pipe-demo>
+      }
+
+    </main>
+
+    <footer class="footer">
+      © 2026 StudentHub | Student Management System
+    </footer>
+
+  </div>
+
+</div>

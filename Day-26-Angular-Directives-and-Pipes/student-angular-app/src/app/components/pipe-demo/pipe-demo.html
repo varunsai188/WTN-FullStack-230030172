@@ -1,0 +1,37 @@
+<section class="pipe-container">
+
+  <h2>Angular Built-in Pipes</h2>
+
+  <div class="section-card">
+    <h3>1. UpperCasePipe</h3>
+    <p><strong>Original Name:</strong> {{ studentName }}</p>
+    <p><strong>Uppercase Name:</strong> {{ studentName | uppercase }}</p>
+  </div>
+
+  <div class="section-card">
+    <h3>2. LowerCasePipe</h3>
+    <p><strong>Original Department:</strong> {{ department }}</p>
+    <p><strong>Lowercase Department:</strong> {{ department | lowercase }}</p>
+  </div>
+
+  <div class="section-card">
+    <h3>3. DatePipe</h3>
+    <p><strong>Default Date:</strong> {{ currentDate | date }}</p>
+    <p><strong>Formatted Date:</strong> {{ currentDate | date:'dd-MM-yyyy' }}</p>
+    <p><strong>Long Date:</strong> {{ currentDate | date:'fullDate' }}</p>
+  </div>
+
+  <div class="section-card">
+    <h3>4. CurrencyPipe</h3>
+    <p><strong>Course Fee (INR):</strong> {{ courseFee | currency:'INR':'symbol':'1.2-2' }}</p>
+    <p><strong>Course Fee (USD):</strong> {{ courseFee | currency:'USD':'symbol':'1.2-2' }}</p>
+  </div>
+
+  <div class="section-card">
+    <h3>5. DecimalPipe</h3>
+    <p><strong>Original Marks:</strong> {{ studentMarks }}</p>
+    <p><strong>Formatted Marks:</strong> {{ studentMarks | number:'1.2-2' }}</p>
+    <p><strong>Attendance:</strong> {{ attendance | number:'1.1-1' }}%</p>
+  </div>
+
+</section>

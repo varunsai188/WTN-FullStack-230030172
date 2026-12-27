@@ -1,0 +1,41 @@
+
+<section class="student-container">
+
+  <h2>Student List with Department Filtering</h2>
+
+  <div class="filter-section">
+    <label for="department">Filter by Department:</label>
+
+    <select
+      id="department"
+      (change)="onDepartmentChange($event)"
+    >
+      <option value="All">All Departments</option>
+
+      @for (department of departments; track department) {
+        <option [value]="department">{{ department }}</option>
+      }
+    </select>
+  </div>
+
+  <p class="result-count">
+    Total Students: {{ filteredStudents.length }}
+  </p>
+
+  <div class="student-list">
+
+    @for (student of filteredStudents; track student.id) {
+      <div class="student-card">
+        <h3>{{ student.name }}</h3>
+
+        <p><strong>Student ID:</strong> {{ student.id }}</p>
+        <p><strong>Department:</strong> {{ student.department }}</p>
+        <p><strong>Marks:</strong> {{ student.marks }}</p>
+      </div>
+    } @empty {
+      <p class="no-results">No students found.</p>
+    }
+
+  </div>
+
+</section>
