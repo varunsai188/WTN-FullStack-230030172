@@ -1,0 +1,23 @@
+.main-header {
+  background: #192957;
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+
+main {
+  min-height: 65vh;
+  padding: 30px 15px;
+  text-align: center;
+}
+
+main h2 {
+  color: #2448a5;
+}
+
+.main-footer {
+  background: #192957;
+  color: white;
+  text-align: center;
+  padding: 15px;
+}

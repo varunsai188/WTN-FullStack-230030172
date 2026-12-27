@@ -1,0 +1,122 @@
+
+<section class="student-container">
+  <h2>Student Information</h2>
+
+  <div class="student-card">
+    <p><strong>Student Name:</strong> {{ studentName }}</p>
+    <p><strong>Student ID:</strong> {{ studentId }}</p>
+    <p><strong>Department:</strong> {{ department }}</p>
+    <p><strong>Course:</strong> {{ course }}</p>
+    <p><strong>College:</strong> {{ college }}</p>
+    <p><strong>Marks:</strong> {{ marks }}</p>
+    <p>
+      <strong>Enrollment Status:</strong>
+      {{ isEnrolled ? 'Enrolled' : 'Not Enrolled' }}
+    </p>
+
+    <hr>
+
+    <h3>Property Binding Demo</h3>
+
+    <label for="studentName">Student Name:</label>
+    <input id="studentName" type="text" [value]="studentName" readonly>
+
+    <button [disabled]="studentButtonDisabled"
+            [title]="studentProfileTitle">
+      Student Profile Active
+    </button>
+
+    <hr>
+
+    <h3>Event Binding Demo</h3>
+
+    <p>{{ message }}</p>
+
+    <button (click)="showStudentDetails()">
+      Show Student Details
+    </button>
+
+    <button (click)="resetMessage()" class="reset-button">
+      Reset
+    </button>
+
+    <p><strong>Button Click Count:</strong> {{ clickCount }}</p>
+
+    <hr>
+
+    <h3>Two-Way Binding Demo</h3>
+
+    <label for="editableName">Edit Student Name:</label>
+    <input
+      id="editableName"
+      type="text"
+      [(ngModel)]="editableStudentName"
+    >
+
+    <p><strong>Updated Student Name:</strong> {{ editableStudentName }}</p>
+
+    <label for="editableDepartment">Edit Department:</label>
+    <input
+      id="editableDepartment"
+      type="text"
+      [(ngModel)]="editableDepartment"
+    >
+
+    <p><strong>Updated Department:</strong> {{ editableDepartment }}</p>
+  </div>
+</section>
+
+<section class="student-container">
+  <h2>Student Profile</h2>
+  <p class="subtitle">Complete Student Information Dashboard</p>
+
+  <div class="student-card">
+    <div class="profile-header">
+      <div class="avatar">VS</div>
+      <h2>{{ studentName }}</h2>
+      <p>{{ course }}</p>
+    </div>
+
+    <div class="profile-details">
+      <div class="detail-row">
+        <strong>Student ID</strong>
+        <span>{{ studentId }}</span>
+      </div>
+
+      <div class="detail-row">
+        <strong>Department</strong>
+        <span>{{ department }}</span>
+      </div>
+
+      <div class="detail-row">
+        <strong>College</strong>
+        <span>{{ college }}</span>
+      </div>
+
+      <div class="detail-row">
+        <strong>Marks</strong>
+        <span>{{ marks }} / 100</span>
+      </div>
+
+      <div class="detail-row">
+        <strong>Enrollment Status</strong>
+        <span class="status">
+          {{ isEnrolled ? 'Enrolled' : 'Not Enrolled' }}
+        </span>
+      </div>
+    </div>
+
+    <div class="profile-actions">
+      <h3>Edit Student Profile</h3>
+
+      <label for="profileName">Student Name</label>
+      <input id="profileName" type="text" [(ngModel)]="studentName">
+
+      <label for="profileDepartment">Department</label>
+      <input id="profileDepartment" type="text" [(ngModel)]="department">
+
+      <label for="profileCourse">Course</label>
+      <input id="profileCourse" type="text" [(ngModel)]="course">
+    </div>
+  </div>
+</section>
