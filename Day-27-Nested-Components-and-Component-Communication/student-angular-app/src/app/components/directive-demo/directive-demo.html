@@ -1,0 +1,50 @@
+<section class="directive-container">
+
+  <h2>Angular Structural Directives</h2>
+
+  <!-- Exercise 1: @if -->
+  <div class="section-card">
+    <h3>1. &#64;if Control Flow</h3>
+
+    @if (isEnrolled) {
+      <p class="success">Student is currently enrolled.</p>
+    } @else {
+      <p class="danger">Student is not enrolled.</p>
+    }
+  </div>
+
+  <!-- Exercise 2: @for -->
+  <div class="section-card">
+    <h3>3. &#64;switch Control Flow</h3>
+
+    <div class="student-list">
+      @for (student of students; track student.id) {
+        <div class="student-item">
+          <strong>{{ student.name }}</strong>
+          <p>Department: {{ student.department }}</p>
+          <p>Marks: {{ student.marks }}</p>
+        </div>
+      } @empty {
+        <p>No students available.</p>
+      }
+    </div>
+  </div>
+
+  <!-- Exercise 3: @switch -->
+  <div class="section-card">
+    <h3>1. &#64;if Control Flow</h3>
+
+    @switch (studentStatus) {
+      @case ('Active') {
+        <p class="success">Student Status: Active</p>
+      }
+      @case ('Inactive') {
+        <p class="danger">Student Status: Inactive</p>
+      }
+      @default {
+        <p>Student Status: Unknown</p>
+      }
+    }
+  </div>
+
+</section>

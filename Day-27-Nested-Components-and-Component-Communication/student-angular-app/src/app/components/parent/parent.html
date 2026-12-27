@@ -1,0 +1,110 @@
+<div class="parent-card">
+
+  <!-- Parent Component Heading -->
+  <div class="component-heading">
+    <div>
+      <h2>Parent Component</h2>
+      <p>Student information managed by the parent</p>
+    </div>
+    <span class="component-badge">PARENT</span>
+  </div>
+
+  <!-- Parent Information -->
+  <div class="parent-information">
+    <div class="information-icon">P</div>
+
+    <div>
+      <h3>Student Information</h3>
+      <p>The Parent Component owns the student data.</p>
+    </div>
+  </div>
+
+  <!-- Parent to Child Communication -->
+  <div class="communication-heading">
+    <span class="communication-line"></span>
+    <span>Data passed to Child Component using @Input()</span>
+    <span class="communication-line"></span>
+  </div>
+
+  <app-child
+    [studentName]="student.name"
+    [studentId]="student.studentId"
+    [department]="student.department"
+    [course]="student.course"
+    [email]="student.email"
+    (studentAction)="receiveMessage($event)">
+  </app-child>
+
+  <!-- Child to Parent Response -->
+  <div class="parent-response" *ngIf="parentMessage">
+    <div class="response-icon">✓</div>
+
+    <div>
+      <h4>Message Received from Child Component</h4>
+      <p>{{ parentMessage }}</p>
+      <span>Successfully received through @Output() and EventEmitter</span>
+    </div>
+  </div>
+
+  <!-- Exercise 4: Reusable Student Card -->
+  <section class="reusable-section">
+
+    <div class="reusable-heading">
+      <div>
+        <h2>Reusable StudentCard Component</h2>
+        <p>Student profile created using a reusable component</p>
+      </div>
+      <span class="component-badge">REUSABLE</span>
+    </div>
+
+    <app-student-card [student]="student"></app-student-card>
+
+  </section>
+
+  <!-- Exercise 5: Multiple Student Cards -->
+  <section class="multiple-students-section">
+
+    <div class="reusable-heading">
+      <div>
+        <h2>Student Management Directory</h2>
+        <p>Multiple student profiles displayed using one reusable component</p>
+      </div>
+
+      <span class="component-badge">
+        {{ students.length }} STUDENTS
+      </span>
+    </div>
+
+    <div class="student-summary">
+      <div>
+        <span>Total Students</span>
+        <strong>{{ students.length }}</strong>
+      </div>
+
+      <div>
+        <span>Active Students</span>
+        <strong>{{ students.length }}</strong>
+      </div>
+
+      <div>
+        <span>Average Marks</span>
+        <strong>
+          {{
+            students.reduce((total, item) => total + item.marks, 0) /
+            students.length | number:'1.0-1'
+          }}%
+        </strong>
+      </div>
+    </div>
+
+    <div class="student-grid">
+
+      @for (item of students; track item.studentId) {
+        <app-student-card [student]="item"></app-student-card>
+      }
+
+    </div>
+
+  </section>
+
+</div>

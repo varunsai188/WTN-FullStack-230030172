@@ -1,0 +1,50 @@
+<div class="student-card">
+
+  <div class="card-header">
+    <div class="student-avatar">
+      {{ student.name.charAt(0) }}
+    </div>
+
+    <div class="student-heading">
+      <h3>{{ student.name }}</h3>
+      <p>Student Profile</p>
+    </div>
+
+    <span class="status-badge">{{ student.status }}</span>
+  </div>
+
+  <div class="student-details">
+
+    <div class="detail-item">
+      <span>Student ID</span>
+      <strong>{{ student.studentId }}</strong>
+    </div>
+
+    <div class="detail-item">
+      <span>Department</span>
+      <strong>{{ student.department }}</strong>
+    </div>
+
+    <div class="detail-item">
+      <span>Course</span>
+      <strong>{{ student.course }}</strong>
+    </div>
+
+    <div class="detail-item">
+      <span>Email Address</span>
+      <strong>{{ student.email }}</strong>
+    </div>
+
+    <div class="detail-item">
+      <span>Marks</span>
+      <strong>{{ student.marks }} / 100</strong>
+    </div>
+
+  </div>
+
+  <div class="card-footer">
+    <span class="verified-dot"></span>
+    Student information displayed successfully
+  </div>
+
+</div>

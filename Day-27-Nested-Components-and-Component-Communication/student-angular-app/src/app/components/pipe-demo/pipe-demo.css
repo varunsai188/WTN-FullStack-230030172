@@ -1,0 +1,39 @@
+.pipe-container {
+  max-width: 900px;
+  margin: 35px auto;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+.pipe-container h2 {
+  text-align: center;
+  color: #1e3a70;
+  margin-bottom: 25px;
+}
+
+.section-card {
+  background: #ffffff;
+  padding: 22px;
+  margin-bottom: 20px;
+  border-radius: 10px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+  border-left: 4px solid #1e3a70;
+}
+
+.section-card h3 {
+  color: #1e3a70;
+  border-bottom: 1px solid #dddddd;
+  padding-bottom: 12px;
+  margin-top: 0;
+}
+
+.section-card p {
+  color: #333333;
+  padding: 8px;
+  border-bottom: 1px solid #eeeeee;
+  font-size: 14px;
+}
+
+.section-card strong {
+  color: #1e3a70;
+}

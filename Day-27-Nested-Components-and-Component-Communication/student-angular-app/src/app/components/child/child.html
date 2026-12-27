@@ -1,0 +1,56 @@
+<div class="child-card">
+
+  <div class="child-header">
+    <div class="child-avatar">
+      {{ studentName.charAt(0) }}
+    </div>
+
+    <div>
+      <span class="component-label">CHILD COMPONENT</span>
+      <h3>{{ studentName }}</h3>
+      <p>Student profile received from Parent</p>
+    </div>
+
+    <span class="received-badge">Data Received</span>
+  </div>
+
+  <div class="student-details">
+
+    <div class="detail-item">
+      <span>Student ID</span>
+      <strong>{{ studentId }}</strong>
+    </div>
+
+    <div class="detail-item">
+      <span>Department</span>
+      <strong>{{ department }}</strong>
+    </div>
+
+    <div class="detail-item">
+      <span>Course</span>
+      <strong>{{ course }}</strong>
+    </div>
+
+    <div class="detail-item">
+      <span>Email Address</span>
+      <strong>{{ email }}</strong>
+    </div>
+
+  </div>
+
+  <div class="communication-note">
+    <span class="success-indicator"></span>
+    Student information successfully received through @Input().
+  </div>
+
+</div>
+<div class="child-action">
+  <div>
+    <h4>Child Component Action</h4>
+    <p>Send a confirmation message to the Parent Component.</p>
+  </div>
+
+  <button type="button" (click)="sendMessageToParent()">
+    Send Message to Parent
+  </button>
+</div>
