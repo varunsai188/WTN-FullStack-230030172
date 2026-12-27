@@ -1,0 +1,10 @@
+{
+  "students": [
+    { "id": 1, "name": "Ananya Reddy", "email": "ananya@college.edu", "course": "CSE", "marks": 91 },
+    { "id": 2, "name": "Rahul Sharma", "email": "rahul@college.edu", "course": "ECE", "marks": 76 },
+    { "id": 3, "name": "Sai Kiran", "email": "saikiran@college.edu", "course": "IT", "marks": 84 },
+    { "id": 4, "name": "Priya Nair", "email": "priya@college.edu", "course": "CSE", "marks": 68 },
+    { "id": 5, "name": "Imran Shaik", "email": "imran@college.edu", "course": "MECH", "marks": 37 },
+    { "id": 6, "name": "Divya Rao", "email": "divya@college.edu", "course": "ECE", "marks": 88 }
+  ]
+}

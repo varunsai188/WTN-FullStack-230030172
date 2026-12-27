@@ -1,0 +1,84 @@
+<mat-toolbar class="top">
+  <button mat-icon-button (click)="nav.toggle()" aria-label="Toggle menu"><mat-icon>menu</mat-icon></button>
+  <mat-icon>school</mat-icon>
+  <span class="brand">Student Management</span>
+</mat-toolbar>
+
+<mat-sidenav-container>
+  <mat-sidenav #nav [mode]="mobile ? 'over' : 'side'" [opened]="!mobile">
+    <mat-nav-list>
+      <a mat-list-item [activated]="view === 'dashboard'" (click)="view = 'dashboard'; mobile && nav.close()">
+        <mat-icon matListItemIcon>dashboard</mat-icon><span matListItemTitle>Dashboard</span>
+      </a>
+      <a mat-list-item [activated]="view === 'students'" (click)="view = 'students'; mobile && nav.close()">
+        <mat-icon matListItemIcon>groups</mat-icon><span matListItemTitle>Students</span>
+      </a>
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <header>
+      <h1>{{ view === 'dashboard' ? 'Dashboard' : 'Students' }}</h1>
+      <button mat-flat-button (click)="openForm()"><mat-icon>add</mat-icon>Add student</button>
+    </header>
+
+    @if (view === 'dashboard') {
+      <section class="stats">
+        <div><mat-icon>groups</mat-icon><b>{{ total }}</b>Total students</div>
+        <div><mat-icon>insights</mat-icon><b>{{ average }}</b>Average marks</div>
+        <div><mat-icon>check_circle</mat-icon><b>{{ passed }}</b>Passed</div>
+        <div><mat-icon>error</mat-icon><b>{{ total - passed }}</b>Failed</div>
+      </section>
+      <section class="panel">
+        <h2>Students by course</h2>
+        @for (c of courses; track c.name) {
+          <div class="bar"><span>{{ c.name }}</span>
+            <div><i [style.width.%]="c.count / total * 100"></i></div><b>{{ c.count }}</b>
+          </div>
+        } @empty { <p>No students yet. Add your first student.</p> }
+      </section>
+    } @else {
+      <section class="panel">
+        <mat-form-field class="search">
+          <mat-label>Search by name, email or course</mat-label>
+          <input matInput #q (input)="search(q.value)" [value]="data.filter">
+        </mat-form-field>
+        <div class="scroll">
+          <table mat-table [dataSource]="data" matSort>
+            <ng-container matColumnDef="id">
+              <th mat-header-cell *matHeaderCellDef mat-sort-header>ID</th>
+              <td mat-cell *matCellDef="let s">{{ s.id }}</td>
+            </ng-container>
+            <ng-container matColumnDef="name">
+              <th mat-header-cell *matHeaderCellDef mat-sort-header>Name</th>
+              <td mat-cell *matCellDef="let s">{{ s.name }}</td>
+            </ng-container>
+            <ng-container matColumnDef="email">
+              <th mat-header-cell *matHeaderCellDef mat-sort-header>Email</th>
+              <td mat-cell *matCellDef="let s">{{ s.email }}</td>
+            </ng-container>
+            <ng-container matColumnDef="course">
+              <th mat-header-cell *matHeaderCellDef mat-sort-header>Course</th>
+              <td mat-cell *matCellDef="let s">{{ s.course }}</td>
+            </ng-container>
+            <ng-container matColumnDef="marks">
+              <th mat-header-cell *matHeaderCellDef mat-sort-header>Marks</th>
+              <td mat-cell *matCellDef="let s" [class.fail]="s.marks < 40">{{ s.marks }}</td>
+            </ng-container>
+            <ng-container matColumnDef="actions">
+              <th mat-header-cell *matHeaderCellDef>Actions</th>
+              <td mat-cell *matCellDef="let s">
+                <button mat-icon-button (click)="openForm(s)" aria-label="Edit"><mat-icon>edit</mat-icon></button>
+                <button mat-icon-button (click)="remove(s)" aria-label="Delete"><mat-icon>delete</mat-icon></button>
+              </td>
+            </ng-container>
+            <tr mat-header-row *matHeaderRowDef="columns"></tr>
+            <tr mat-row *matRowDef="let row; columns: columns"></tr>
+            <tr class="mat-row" *matNoDataRow><td class="mat-cell" [attr.colspan]="columns.length">No matching students</td></tr>
+          </table>
+        </div>
+        <mat-paginator [pageSize]="5" [pageSizeOptions]="[5, 10, 25]" showFirstLastButtons></mat-paginator>
+      </section>
+    }
+  </mat-sidenav-content>
+</mat-sidenav-container>
