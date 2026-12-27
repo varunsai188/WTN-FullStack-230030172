@@ -1,0 +1,18 @@
+body { margin: 0; font-family: Verdana, sans-serif; color: #18263a; background: #eef3f8; line-height: 1.5; }
+nav { display: flex; flex-wrap: wrap; gap: .5rem; padding: .75rem 1rem; background: #163a63; }
+nav a { color: #fff; text-decoration: none; padding: .4rem .8rem; border-radius: 4px; }
+nav a.active { background: #fff; color: #163a63; }
+main { display: block; max-width: 48rem; margin: 1.5rem auto; padding: 1.5rem; background: #fff; border-top: 6px solid #e0a100; }
+a { color: #1d4e89; }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th { background: #e3ecf6; } td, th { text-align: left; padding: .65rem; border-bottom: 1px solid #cbd5e1; }
+tr:hover td { background: #fff8e1; }
+label { display: block; margin-bottom: .9rem; }
+input { display: block; width: 100%; box-sizing: border-box; padding: .55rem; font: inherit; border: 1px solid #94a3b8; border-radius: 4px; }
+input.ng-invalid.ng-touched { border-color: #a11d1d; }
+button, .btn { display: inline-block; padding: .55rem 1.1rem; font: inherit; color: #fff; background: #1d4e89; border: 0; border-radius: 4px; text-decoration: none; cursor: pointer; }
+button:disabled { opacity: .5; cursor: default; }
+.actions { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+dl { display: grid; grid-template-columns: 6rem 1fr; gap: .5rem; } dt { font-weight: bold; } dd { margin: 0; overflow-wrap: anywhere; }
+.error { color: #a11d1d; }
