@@ -1,0 +1,83 @@
+
+<div class="student-page">
+
+  <div class="page-heading">
+    <div>
+      <span class="eyebrow">DAY 29 · ANGULAR SERVICES</span>
+      <h1>Student Management</h1>
+      <p>Student records managed through Angular Dependency Injection.</p>
+    </div>
+    <span class="status-badge">System Active</span>
+  </div>
+
+  <div class="summary-card">
+    <span>Total Registered Students</span>
+    <strong>{{ students.length }}</strong>
+    <small>Records retrieved from StudentService</small>
+  </div>
+
+  <div class="section-heading">
+    <h2>Student Directory</h2>
+    <p>Student information loaded using getStudents().</p>
+  </div>
+
+  <div class="student-grid">
+
+    @for (student of students; track student.id) {
+      <article class="student-card">
+
+        <div class="student-header">
+          <div class="avatar">
+            {{ student.name.charAt(0) }}
+          </div>
+
+          <div>
+            <h3>{{ student.name }}</h3>
+            <span>{{ student.department }}</span>
+          </div>
+
+          <span class="active-badge">Active</span>
+        </div>
+
+        <div class="student-details">
+          <div>
+            <span>Student ID</span>
+            <strong>{{ student.id }}</strong>
+          </div>
+
+          <div>
+            <span>Course</span>
+            <strong>{{ student.course }}</strong>
+          </div>
+
+          <div>
+            <span>Marks</span>
+            <strong>{{ student.marks }} / 100</strong>
+          </div>
+        </div>
+
+        <button
+          class="delete-button"
+          (click)="deleteStudent(student.id)">
+          Delete Student
+        </button>
+
+      </article>
+    } @empty {
+      <div class="empty-state">
+        No student records available.
+      </div>
+    }
+
+  </div>
+
+  <div class="learning-note">
+    <strong>Dependency Injection</strong>
+    <p>
+      StudentComponent receives StudentService through Angular's
+      inject() function and uses its methods to retrieve and manage
+      student records.
+    </p>
+  </div>
+
+</div>
