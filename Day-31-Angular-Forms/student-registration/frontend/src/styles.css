@@ -1,0 +1,22 @@
+*{box-sizing:border-box}
+body{margin:0;background:#eef2f8;color:#16213a;font:17px/1.5 'Source Sans 3',sans-serif}
+h1,h2{font-family:'Bricolage Grotesque',sans-serif;margin:0}
+header{background:#1b2a5c;color:#fff;padding:40px max(20px,calc(50% - 480px));border-bottom:8px solid #f4b32b}
+header h1{font-size:clamp(2rem,5vw,3.2rem)}
+main{max-width:1000px;margin:auto;padding:28px 20px}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+button{font:600 1rem 'Source Sans 3',sans-serif;padding:11px 22px;border:2px solid #1b2a5c;border-radius:6px;background:#1b2a5c;color:#fff;cursor:pointer}
+nav button{background:transparent;color:#1b2a5c}
+nav button.active{background:#1b2a5c;color:#fff}
+button:disabled{opacity:.6}
+.card{background:#fff;border:1px solid #d5ddec;border-radius:10px;padding:28px;margin:16px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin:20px 0}
+label{display:block;font-weight:600}
+input,select{width:100%;margin-top:4px;padding:10px;font:inherit;border:1px solid #9aa8c4;border-radius:6px;background:#fff}
+:focus-visible{outline:3px solid #f4b32b;outline-offset:2px}
+.ng-invalid.ng-touched:not(form):not([formGroup]){border-color:#b3261e}
+small{display:block;color:#b3261e;font-weight:400}
+.ok{color:#17663a}.bad{color:#b3261e}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;text-align:left}
+td,th{padding:9px;border-bottom:1px solid #d5ddec}
