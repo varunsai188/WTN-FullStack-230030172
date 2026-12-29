@@ -1,0 +1,18 @@
+@"
+# Kafka installation and downloaded archives
+kafka/
+*.tgz
+*.tar.gz
+
+# Kafka runtime data
+**/data/
+**/logs/
+
+# Maven generated files
+**/target/
+
+# Log files
+*.log
+hs_err_pid*.log
+replay_pid*.log
+"@ | Set-Content -Encoding UTF8 "Day-12-Apache-Kafka/.gitignore"
