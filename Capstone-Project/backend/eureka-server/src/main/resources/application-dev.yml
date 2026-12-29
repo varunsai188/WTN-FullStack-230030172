@@ -1,0 +1,8 @@
+eureka:
+  server:
+    enable-self-preservation: false
+
+management:
+  endpoint:
+    health:
+      show-details: always

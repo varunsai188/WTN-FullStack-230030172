@@ -1,0 +1,15 @@
+learnsphere:
+  security:
+    allow-ephemeral-keys-in-dev: true
+
+management:
+  endpoint:
+    health:
+      show-details: always
+  endpoint.gateway:
+    enabled: true
+
+logging:
+  level:
+    org.springframework.cloud.gateway: INFO
+    edu.learnsphere: DEBUG

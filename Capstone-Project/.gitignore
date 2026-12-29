@@ -1,0 +1,13 @@
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Maven build outputs
+**/target/
+
+# Node dependencies
+**/node_modules/
+
+# Angular build outputs
+**/dist/

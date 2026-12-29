@@ -1,0 +1,32 @@
+name: LearnSphere LMS - Local (Template)
+values:
+  - key: gatewayRoot
+    value: 'http://localhost:8080'
+  - key: baseUrl
+    value: 'http://localhost:8080/api/v1'
+  - key: eurekaUrl
+    value: 'http://localhost:8761'
+  - key: accessToken
+    value: ''
+  - key: testEmail
+    value: demo.student@learnsphere.edu
+  - key: testPassword
+    value: ''
+  - key: userId
+    value: ''
+  - key: categoryId
+    value: ''
+  - key: courseId
+    value: ''
+  - key: sectionId
+    value: ''
+  - key: lessonId
+    value: ''
+  - key: enrollmentId
+    value: ''
+  - key: quizId
+    value: ''
+  - key: certificateId
+    value: ''
+  - key: certificateCode
+    value: ''

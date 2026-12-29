@@ -1,0 +1,14 @@
+learnsphere:
+  auth:
+    allow-ephemeral-keys-in-dev: true
+    cookie-secure: ${JWT_COOKIE_SECURE:false}
+    cookie-same-site: Lax
+
+management:
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    edu.learnsphere.auth: DEBUG

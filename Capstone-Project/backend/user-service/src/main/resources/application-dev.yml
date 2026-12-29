@@ -1,0 +1,12 @@
+learnsphere:
+  security:
+    allow-ephemeral-keys-in-dev: true
+
+management:
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    edu.learnsphere.user: DEBUG

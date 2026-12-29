@@ -1,0 +1,14 @@
+learnsphere:
+  auth:
+    allow-ephemeral-keys-in-dev: false
+    cookie-secure: true
+    cookie-same-site: Strict
+
+management:
+  endpoint:
+    health:
+      show-details: never
+
+logging:
+  level:
+    edu.learnsphere.auth: INFO

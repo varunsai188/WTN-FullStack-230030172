@@ -1,0 +1,7 @@
+learnsphere:
+  security:
+    allow-ephemeral-keys-in-dev: true
+management:
+  endpoint:
+    health:
+      show-details: always

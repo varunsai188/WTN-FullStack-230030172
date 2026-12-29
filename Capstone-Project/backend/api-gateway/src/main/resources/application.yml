@@ -1,0 +1,103 @@
+server:
+  port: ${API_GATEWAY_PORT:8080}
+
+spring:
+  application:
+    name: api-gateway
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+      globalcors:
+        add-to-simple-url-handler-mapping: true
+        cors-configurations:
+          '[/**]':
+            allowedOrigins:
+              - ${CORS_ALLOWED_ORIGIN:http://localhost:4200}
+              - http://127.0.0.1:4200
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - PATCH
+              - DELETE
+              - OPTIONS
+            allowedHeaders:
+              - Authorization
+              - Content-Type
+              - Accept
+              - X-Requested-With
+              - X-Trace-Id
+              - X-Correlation-Id
+            exposedHeaders:
+              - X-Correlation-Id
+            allowCredentials: true
+            maxAge: 3600
+      # Stage 0 note: Business services are not implemented yet.
+      # Canonical API prefix is /api/v1/** (using "enrollments" consistently).
+      # Routes below will activate cleanly as each microservice registers with Eureka in Stages 1-5.
+      routes:
+        - id: auth-service
+          uri: lb://auth-service
+          predicates:
+            - Path=/api/v1/auth/**
+        - id: user-service
+          uri: lb://user-service
+          predicates:
+            - Path=/api/v1/users/**,/api/v1/admin/settings,/api/v1/admin/activity-logs
+        - id: course-service
+          uri: lb://course-service
+          predicates:
+            - Path=/api/v1/courses/**,/api/v1/categories/**,/api/v1/admin/courses/**
+        - id: content-service
+          uri: lb://content-service
+          predicates:
+            - Path=/api/v1/content/**
+        - id: enrollment-service
+          uri: lb://enrollment-service
+          predicates:
+            - Path=/api/v1/enrollments/**
+        - id: assessment-service
+          uri: lb://assessment-service
+          predicates:
+            - Path=/api/v1/assessments/**
+        - id: certificate-service
+          uri: lb://certificate-service
+          predicates:
+            - Path=/api/v1/certificates/**
+        - id: notification-service
+          uri: lb://notification-service
+          predicates:
+            - Path=/api/v1/notifications/**,/api/v1/announcements/**
+        - id: feedback-service
+          uri: lb://feedback-service
+          predicates:
+            - Path=/api/v1/feedback/**,/api/v1/public/testimonials
+
+learnsphere:
+  security:
+    issuer: ${JWT_ISSUER:learnsphere-auth}
+    public-key: ${JWT_PUBLIC_KEY:}
+    allow-ephemeral-keys-in-dev: false
+
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: ${EUREKA_DEFAULT_ZONE:http://localhost:8761/eureka/}
+  instance:
+    prefer-ip-address: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway
+  endpoint:
+    health:
+      show-details: when_authorized
